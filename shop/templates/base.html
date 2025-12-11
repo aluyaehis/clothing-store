@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Clothing Store{% endblock %}</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="bg-gray-100 text-gray-800">
+    <header class="bg-white shadow p-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">
+        <a href="{% url 'home' %}" class="text-gray-800 hover:text-blue-600">
+          Clothing Store
+        </a>
+      </h1>
+
+      <nav class="flex items-center space-x-4">
+  <a href="{% url 'home' %}" class="text-gray-800 hover:underline">Home</a>
+
+  {% for cat in categories %}
+    <a href="{% url 'category_view' cat.slug %}" class="text-gray-800 hover:underline">
+      {{ cat.name }}
+    </a>
+  {% endfor %}
+
+  <a href="{% url 'view_cart' %}" class="text-gray-800 hover:underline font-semibold">
+    🛒 Cart (<span id="cart-count">{{ cart_count|default:0 }}</span>)
+  </a>
+
+  {% if user.is_authenticated %}
+    <span class="text-gray-700">Hi, {{ user.username }}!</span>
+    <a href="{% url 'profile' %}" class="text-sm text-gray-800 hover:underline">Profile</a>
+    <a href="{% url 'logout' %}" class="text-sm text-red-500 hover:underline">Logout</a>
+  {% else %}
+    <a href="{% url 'login' %}" class="text-sm text-blue-500 hover:underline">Login</a>
+    <a href="{% url 'register' %}" class="text-sm text-blue-500 hover:underline">Register</a>
+  {% endif %}
+</nav>
+
+    </header>
+
+    <main class="p-6">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}
+      <script src="{% static 'shop/js/main.js' %}" defer></script>
+    {% endblock %}
+  </body>
+</html>

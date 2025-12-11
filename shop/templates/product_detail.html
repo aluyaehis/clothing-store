@@ -1,0 +1,20 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow mt-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <img
+      src="{{ product.image.url }}"
+      alt="{{product.name}}"
+      class="w-full h-96 object-cover rounded"
+    />
+    <div>
+      <h1 class="text-2xl font">{{product.name}}</h1>
+      <p class="text-gray-600 mb-4">{{product.description}}</p>
+      <p class="text-green-600 text-xl font-semibold mb-4">${{product.price}}</p>
+      <p class="text-sm text-gray-700">Category: {{product.category.name}}</p>
+
+      <button class="add-btn bg-red-500 rounded text-white px-3 py-1 mt-3" data-id="{{ product.id }}">Add to Cart</button>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

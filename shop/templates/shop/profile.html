@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-lg mx-auto mt-10 p-6 bg-white shadow rounded">
+    <h2 class="text-2xl font-bold mb-4">Your Profile</h2>
+    <div class="flex items-center space-x-4">
+        {% if profile.profile_picture %}
+        <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" class="w-24 h-24 rounded-full">
+        {% else %}
+        <img src="https://via.placeholder.com/100" alt="" class="w-24 h-24 rounded-full">
+        {% endif %}
+        <div>
+            <p class="font-semibold text-lg">{{ request.user.username }}</p>
+            <p class="text-gray-500">{{ request.user.email }}</p>
+        </div>
+    </div>
+
+    {% if profile.bio %}
+    <p class="mt-4 text-gray-700">{{ profile.bio }}</p>
+    {% else %}
+    <p class="mt-4 text-gray-400 italic">No bio yet</p>
+    {% endif %}
+    <a href="{% url 'home' %}" class="block mt-6 bg-blue-500 text-white px-4 py-2 rounded text-center hover:bg-blue-600">Back to home</a>
+</div>
+{% endblock %}

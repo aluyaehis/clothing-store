@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mx-auto text-center py-10">
+    <h2 class="text-3xl font-bold text-green-600 mb-4">Order Successful✅</h2>
+    <p class="text-lg mb-2">Thank you, {{request.user.username}}! Your order has been placed successfully.</p>
+    <p class="text-gray-600 mb-6">Order ID: <strong>#{{ order.id }}</strong></p>
+
+    <div class="bg-white shadow rounded p-6 max-w-lg mx-auto">
+        <h3 class="text-xl font-semibold mb-4">Order Summary</h3>
+        <p><strong>Total:</strong> ${{order.total_price}}</p>
+        <p class="text-gray-500">We'll send a confirmation email shortly.</p>
+    </div>
+
+    <a href="{% url 'home' %}" class="inline-block mt-6 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Continue Shopping 🛍️ </a>
+</div>
+{% endblock %}

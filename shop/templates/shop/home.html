@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4 sm:text-center md:text-center lg:text-center text-red-400">Latest Clothes</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    {% for item in clothes %}
+    <div class="bg-white rounded shadow p-4 hover:shadow-lg transition">
+        <a href="{% url 'product_detail' item.id %}">
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="h-48 w-full object-cover rounded">
+        </a>
+        <h3 class="font-bold mt-2">
+            <a href="{% url 'product_detail' item.id %}">{{ item.name }}</a>
+        </h3>
+        <p class="text-gray-600">{{ item.description|truncatechars:50 }}</p>
+        <p class="mt-1 font-bold">${{ item.price }}</p>
+        <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded mt-2 transition" data-product="{{item.id}}">Add to cart</button>
+    </div>
+    {% empty %}
+    <p class="text-gray-600">No clothes available at the moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}
